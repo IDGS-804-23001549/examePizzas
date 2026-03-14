@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8">
+    <form id="final_form" method="POST" action="{{ url_for('pizzas.ventas') }}" novalidate>
+        {{ form.csrf_token }}
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="p-6 bg-white border border-gray-200 rounded-3xl shadow-sm dark:bg-gray-800">
+                <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Datos del Cliente</h2>
+                <div class="space-y-4">
+                    <div>
+                        {{ form.nombre.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
+                        {{ form.nombre(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5") }}
+                        {% if form.nombre.errors %}
+                            <p class="mt-1.5 text-xs font-semibold text-red-500">{{ form.nombre.errors[0] }}</p>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{ form.direccion.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
+                        {{ form.direccion(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5") }}
+                        {% if form.direccion.errors %}
+                            <p class="mt-1.5 text-xs font-semibold text-red-500">{{ form.direccion.errors[0] }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            {{ form.telefono.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
+                            {{ form.telefono(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5") }}
+                            {% if form.telefono.errors %}
+                                <p class="mt-1.5 text-xs font-semibold text-red-500">{{ form.telefono.errors[0] }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {{ form.fecha.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
+                            {{ form.fecha(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5", type="date") }}
+                            {% if form.fecha.errors %}
+                                <p class="mt-1.5 text-xs font-semibold text-red-500">{{ form.fecha.errors[0] }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-white border border-gray-200 rounded-3xl shadow-sm dark:bg-gray-800">
+                <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Arma tu Pizza</h2>
+                
+                <div class="mb-4">
+                    <span class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tamaño:</span>
+                    <div class="flex gap-4">
+                        {% for subfield in form.tamano %}
+                            <div class="flex items-center">
+                                {{ subfield(class="w-4 h-4 text-orange-600 bg-gray-100 border-gray-300 focus:ring-orange-500") }}
+                                {{ subfield.label(class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300") }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <span class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Ingredientes:</span>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">{{ form.jamon(class="w-4 h-4 text-orange-600 rounded") }} {{ form.jamon.label(class="ms-2 text-sm") }}</div>
+                        <div class="flex items-center">{{ form.pina(class="w-4 h-4 text-orange-600 rounded") }} {{ form.pina.label(class="ms-2 text-sm") }}</div>
+                        <div class="flex items-center">{{ form.champi(class="w-4 h-4 text-orange-600 rounded") }} {{ form.champi.label(class="ms-2 text-sm") }}</div>
+                    </div>
+                </div>
+
+                <div class="flex items-end gap-4">
+                    <div class="flex-1">
+                        {{ form.num_pizzas.label(class="block mb-2 text-sm font-medium") }}
+                        {{ form.num_pizzas(class="bg-gray-50 border border-gray-300 text-sm rounded-xl block w-full p-2.5") }}
+                    </div>
+                    <button type="submit" name="btn_agregar" formaction="{{ url_for('pizzas.ventas') }}" class="text-white bg-blue-700 hover:bg-blue-800 font-bold rounded-xl px-6 py-2.5">
+                        Agregar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative overflow-x-auto shadow-md sm:rounded-3xl border border-gray-100 mb-8">
+            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-400">
+                    <tr>
+                        <th class="px-6 py-3">Tamaño</th>
+                        <th class="px-6 py-3">Ingredientes</th>
+                        <th class="px-6 py-3">Cant.</th>
+                        <th class="px-6 py-3">Subtotal</th>
+                        <th class="px-6 py-3">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pizza in carrito %}
+                    <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900">{{ pizza.tamano }}</td>
+                        <td class="px-6 py-4">{{ pizza.ingredientes }}</td>
+                        <td class="px-6 py-4">{{ pizza.cantidad }}</td>
+                        <td class="px-6 py-4 font-bold text-orange-600">${{ pizza.subtotal }}</td>
+                        <td class="px-6 py-4">
+                            <a href="{{ url_for('pizzas.quitar_pizza', id=loop.index0) }}" class="text-red-600 font-bold hover:underline">Quitar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit" form="final_form" formaction="{{ url_for('pizzas.terminar') }}" class="text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:outline-none focus:ring-emerald-300 font-black rounded-2xl text-lg px-10 py-4 text-center shadow-xl shadow-emerald-100 transition-transform hover:scale-105">
+                TERMINAR PEDIDO
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-8">
+    <h1 class="text-3xl font-black text-slate-900 mb-8">Reporte de Ventas</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="p-6 bg-white border border-slate-200 rounded-3xl">
+            <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">Filtrar por Día</h3>
+            <form method="GET" action="{{ url_for('reportes.index') }}" class="flex gap-2">
+                <select name="dia"
+                    class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl block w-full p-2.5">
+                    <option value="">Selecciona un día...</option>
+                    <option value="lunes">Lunes</option>
+                    <option value="martes">Martes</option>
+                    <option value="miercoles">Miércoles</option>
+                    <option value="jueves">Jueves</option>
+                    <option value="viernes">Viernes</option>
+                    <option value="sabado">Sábado</option>
+                    <option value="domingo">Domingo</option>
+                </select>
+                <button type="submit"
+                    class="bg-orange-600 text-white px-5 rounded-xl font-bold text-sm">Filtrar</button>
+            </form>
+        </div>
+
+        <div class="p-6 bg-white border border-slate-200 rounded-3xl">
+            <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">Filtrar por Mes</h3>
+            <form method="GET" action="{{ url_for('reportes.index') }}" class="flex gap-2">
+                <select name="mes"
+                    class="bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl block w-full p-2.5">
+                    <option value="">Selecciona un mes...</option>
+                    <option value="enero">Enero</option>
+                    <option value="febrero">Febrero</option>
+                    <option value="marzo">Marzo</option>
+                    <option value="abril">Abril</option>
+                    <option value="mayo">Mayo</option>
+                    <option value="junio">Junio</option>
+                    <option value="julio">Julio</option>
+                    <option value="agosto">Agosto</option>
+                    <option value="septiembre">Septiembre</option>
+                    <option value="octubre">Octubre</option>
+                    <option value="noviembre">Noviembre</option>
+                    <option value="diciembre">Diciembre</option>
+                </select>
+                <button type="submit" class="bg-slate-900 text-white px-5 rounded-xl font-bold text-sm">Filtrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] border border-slate-200 overflow-hidden shadow-sm">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4 text-xs font-black uppercase text-slate-400">Cliente</th>
+                    <th class="px-6 py-4 text-xs font-black uppercase text-slate-400">Fecha</th>
+                    <th class="px-6 py-4 text-xs font-black uppercase text-slate-400 text-right">Monto</th>
+                    <th class="px-6 py-4 text-xs font-black uppercase text-slate-400 text-center">Detalle</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for p in pedidos %}
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="px-6 py-4 font-bold text-slate-700">{{ p.cliente.nombre }}</td>
+                    <td class="px-6 py-4 text-slate-500">{{ p.fecha }}</td>
+                    <td class="px-6 py-4 text-right font-black text-slate-900">${{ p.total }}</td>
+                    <td class="px-6 py-4 text-center">
+                        <a href="{{ url_for('reportes.detalle', id=p.id_pedido) }}"
+                            class="inline-flex items-center justify-center w-10 h-10 text-indigo-600 bg-indigo-50 rounded-xl hover:bg-indigo-600 hover:text-white transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

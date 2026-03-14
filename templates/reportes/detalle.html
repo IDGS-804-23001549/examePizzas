@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-8">
+    <div class="mb-6 flex items-center justify-between">
+        <a href="{{ url_for('reportes.index') }}" class="text-sm font-bold text-slate-400 hover:text-slate-900 flex items-center transition-colors">
+            ← Volver a reportes
+        </a>
+        <span class="bg-emerald-100 text-emerald-700 px-4 py-1 rounded-full text-xs font-bold uppercase">Pedido Pagado</span>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-[2.5rem] overflow-hidden shadow-sm">
+        <div class="p-8 bg-slate-50 border-b border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6">
+                <h2 class="text-2xl font-black text-slate-900">Detalle de Venta #{{ pedido.id_pedido }}</h2>
+                <div class="mt-2 sm:mt-0 sm:text-right">
+                    <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Fecha de Registro</p>
+                    <p class="font-bold text-slate-700">{{ pedido.fecha }}</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-200/60">
+                <div>
+                    <p class="text-xs font-black text-slate-400 uppercase">Cliente</p>
+                    <p class="font-bold text-slate-800">{{ pedido.cliente.nombre }}</p>
+                </div>
+                <div>
+                    <p class="text-xs font-black text-slate-400 uppercase">Teléfono</p>
+                    <p class="font-medium text-slate-600">{{ pedido.cliente.telefono }}</p>
+                </div>
+                <div>
+                    <p class="text-xs font-black text-slate-400 uppercase">Dirección</p>
+                    <p class="font-medium text-slate-600">{{ pedido.cliente.direccion }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <table class="w-full mb-8">
+                <thead class="text-left">
+                    <tr>
+                        <th class="pb-4 text-xs font-black text-slate-400 uppercase">Pizza</th>
+                        <th class="pb-4 text-xs font-black text-slate-400 uppercase">Cant.</th>
+                        <th class="pb-4 text-xs font-black text-slate-400 uppercase text-right">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for d in detalles %}
+                    <tr>
+                        <td class="py-4">
+                            <p class="font-bold text-slate-800">{{ d.pizza.tamano }}</p>
+                            <p class="text-sm text-slate-500">{{ d.pizza.ingredientes }}</p>
+                        </td>
+                        <td class="py-4 text-slate-600">{{ d.cantidad }}</td>
+                        <td class="py-4 text-right font-bold text-slate-800">${{ d.subtotal }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="flex justify-between items-center pt-6 border-t border-slate-200">
+                <p class="text-lg font-black text-slate-900 uppercase">Total de la Venta:</p>
+                <p class="text-3xl font-black text-orange-600">${{ pedido.total }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
